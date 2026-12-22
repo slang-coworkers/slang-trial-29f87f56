@@ -1,10 +1,11 @@
-// Diagnostic test for malformed escape sequences in string literals that are
-// rejected during lexing.
+// Diagnostic test for malformed escape sequences in string literals.
 //
-// These mirror the lexer-phase cases in char-literal-errors.slang. Unlike a
-// character literal, a string literal has no single-character constraint, so an
-// unknown escape or an out-of-range escape value is instead diagnosed during
-// parsing -- those cases live in string-literal-errors-value.slang.
+// A string literal's escapes are validated when the literal's value is
+// decoded, not while it is lexed: a string-literal token can also be consumed
+// raw as a file name (see getFileNameTokenValue), where a '\' is an ordinary
+// path separator rather than an escape introducer. These grammar errors are
+// therefore diagnosed during parsing, like the unknown-escape and
+// out-of-range-value cases in string-literal-errors-value.slang.
 //
 // See docs/language-reference/expressions-literal.md for the literal format.
 //
