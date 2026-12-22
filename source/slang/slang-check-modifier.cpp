@@ -1380,8 +1380,10 @@ Modifier* SemanticsVisitor::validateAttribute(
         requirePreludeAttr->capabilitySet = CapabilitySet(capName).freeze(getASTBuilder());
         if (auto stringLitExpr = as<StringLiteralExpr>(attr->args[1]))
         {
-            requirePreludeAttr->prelude =
-                getStringLiteralTokenValue(stringLitExpr->token, getSink());
+            // The parser has already decoded (and diagnosed) the literal, and
+            // its value covers the concatenated segments of adjacent strings,
+            // which re-decoding the first token would not.
+            requirePreludeAttr->prelude = stringLitExpr->value;
         }
         else
         {
